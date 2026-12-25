@@ -1,0 +1,435 @@
+% Two groups, three wanted goods: five sixths can always be satisfied. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two groups, three wanted goods: five sixths can always be satisfied}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+\setlength{\textheight}{8.9in}
+\setlength{\topmargin}{-0.1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\cond}[1]{\textup{(#1)}}
+\newcommand{\gb}{g_{\mathrm b}}
+\newcommand{\gr}{g_{\mathrm r}}
+\newcommand{\Gb}{G_{\mathrm b}}
+\newcommand{\Gr}{G_{\mathrm r}}
+\newcommand{\db}{d_{\mathrm b}}
+\newcommand{\dr}{d_{\mathrm r}}
+
+\title[Two groups, three wanted goods]{Two groups, three wanted goods: five sixths can always be satisfied}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{91B32, 05C65, 05C15, 91A46}
+\keywords{fair division, indivisible goods, division among groups, democratic fairness, hypergraph, positional game}
+
+\begin{document}
+
+\begin{abstract}
+Two groups of people divide a set of goods. Every good goes to one group, and all its members can use it. Each person names
+$c$ goods and is satisfied if the group gets at least one of them. Segal-Halevi and Suksompong proved that the share
+$1-2/(2^c+1)$ of each group can always be satisfied. For $c=3$ this is $7/9$, and the Fano plane shows that no share above
+$6/7$ is possible. We prove that $5/6$ can always be attained for $c=3$. This proof rests on a computation: a case distinction
+with $108$ final cases was found by a computer. In each of them a sum of linear inequalities gives the claim, and two programs
+without common code check these sums in exact arithmetic. Without a computer we prove $4/5$ for $c=3$, a share larger than
+$1-2/(2^c+1)$ for every $c\ge3$, and $6/7$ for $c=3$ if there are at most eight goods, or if no good is wanted by more than a
+seventh of both groups. The main tool is a lemma on divisions in which some goods are decided and the others are left to
+chance. The groups then choose in turn, as in a theorem of Erd\H{o}s and Selfridge on games. If this fails, some good is
+important for both groups. The best share for $c=3$ remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{An example}
+
+The flats North and South have found seven things in the attic: an atlas, a bike, a chess set, a drum, an easel, a frisbee and a
+guitar. Every thing goes to one of the two flats, and then all tenants of this flat can use it. There are seven tenants in each
+flat, and each of them names three things. It happens that the two flats have the same seven wishes:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+atlas, bike, chess set & bike, drum, frisbee & chess set, drum, guitar\\
+atlas, drum, easel & bike, easel, guitar & chess set, easel, frisbee\\
+atlas, frisbee, guitar & &
+\end{tabular}
+\end{center}
+A tenant is satisfied if the flat gets at least one of the three things. Give the atlas, the bike and the drum to North and the
+other four things to South. In South everybody is satisfied. In North only the tenant who named the chess set, the easel and the
+frisbee gets nothing.
+
+No division satisfies everybody. One of the flats gets at most three things. If these are the three things of a wish, then the tenant of
+the other flat with this wish gets nothing. If not, count the wishes that contain one of these things: every thing is in three
+wishes, and any two things are together in exactly one, so three things that do not form a wish occur in $3\cdot3-3=6$ wishes, and
+fewer things occur in fewer wishes. So one of the seven tenants of this flat gets nothing. For these wishes no division satisfies more than
+six sevenths in both flats. We show that five sixths are always possible, in both flats at the same time, however many things and tenants there are and
+whatever they wish.
+
+\subsection{The question and what was known}
+
+A \emph{division} $(P,Q)$ of a finite set $V$ of goods gives the goods in $P$ to the first group and the goods in $Q$ to the
+second group, where $P$ and $Q$ are disjoint and $P\cup Q=V$. All agents of a group profit from every good that the group gets.
+Segal-Halevi and Suksompong \cite{SHS} asked how many agents of each group can be treated fairly. A division is
+\emph{1-of-best-$c$ fair} for an agent if, for this agent, what the group gets is worth at least as much as the $c$-th best good, and
+it is \emph{$h$-democratic} fair if in each group it is fair for at least the fraction $h$ of the agents. As they note, one may assume that
+every agent simply wants $c$ goods (the $c$ best ones) and is satisfied with one of them. For $c\ge2$ let $h_c$ be the largest share that can
+always be attained in both groups. They proved
+\begin{equation}\label{eq:known}
+  1-\frac2{2^c+1}\ \le\ h_c\ \le\ 1-\frac1{2^c}
+\end{equation}
+\cite[Theorem 3.17 and Proposition 3.3]{SHS} and list the gap as open \cite[Table 1]{SHS}. The lower bound comes from a protocol in which
+the groups pick goods in turn by a weighted vote, with an additional rule for goods that many agents want. They remark that the guarantee
+for the protocol without this rule is equivalent to a theorem of Erd\H{o}s and Selfridge \cite{ES} on positional games.
+
+For $c=2$ we have $h_2=2/3$. This was their Conjecture 3.16, and it is proved in the companion paper \cite{Two}. For $c=3$ the bounds in
+\eqref{eq:known} are $7/9$ and $7/8$. The example above, whose wishes are the lines of the Fano plane, improves the upper bound to $6/7$; it is in
+the last section of \cite{Two}, where the case $c=3$ is asked.
+
+\subsection{Results}
+
+A \emph{weight} on the $c$-subsets of $V$ assigns a number $w(T)\ge0$ to every set $T\subseteq V$ with $c$ elements, such that these numbers add up to
+$1$. For $A\subseteq V$ let $w(A)$ be the sum of the numbers $w(T)$ with $T\subseteq A$. The \emph{degree} of a good $y$ is the sum of the numbers
+$w(T)$ with $y\in T$. We always have two weights, $r$ for the first group and $b$ for the second: $r(T)$ is the fraction of
+the agents of the first group who want exactly the goods in $T$, and $b(T)$ is this fraction in the second group. An agent of the first group gets
+nothing if and only if the $c$ wanted goods lie in $Q$. So $r(Q)$ and $b(P)$ are the shares of the agents who get nothing, and we want both to be
+small. Let $\dr(y)$ and $\db(y)$ be the degrees of $y$ for $r$ and for $b$.
+
+\begin{theorem}\label{thm:light}
+Let $c\ge2$, let $r$ and $b$ be weights on the $c$-subsets of $V$, and let $D$ be the largest value of $\min(\dr(y),\db(y))$ for $y\in V$. Then there is a
+division with $r(Q)\le(1+D)/2^c$ and $b(P)\le(1+D)/2^c$.
+\end{theorem}
+
+\begin{theorem}\label{thm:every}
+Let $c\ge2$, let $0<D<1$ and $0<q<\frac12$, put $p=1-q$, and suppose that
+\begin{equation}\label{eq:cond}
+  (1-D)\,(p^c+q^c)+D\,q^{c-1}\le\frac{1+D}{2^c} .
+\end{equation}
+Then for all weights $r$ and $b$ on the $c$-subsets of a finite set there is a division with $r(Q)\le(1+D)/2^c$ and $b(P)\le(1+D)/2^c$.
+Condition \eqref{eq:cond} is true for $c=3$, $D=\frac35$, $q=\frac13$, and for every $c\ge3$ with $D=\frac34$ and $q=\frac12(1-\frac1c)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:sixth}
+For all weights $r$ and $b$ on the $3$-subsets of a finite set there is a division with $r(Q)\le\frac16$ and $b(P)\le\frac16$.
+\end{theorem}
+
+\begin{theorem}\label{thm:eight}
+If $V$ has at most eight elements, then for all weights $r$ and $b$ on the $3$-subsets of $V$ there is a division with $r(Q)+b(P)\le\frac17$.
+\end{theorem}
+
+\begin{corollary}\label{cor:agents}
+We have $\frac56\le h_3\le\frac67$, and $h_c\ge1-\frac74\cdot\frac1{2^c}>1-\frac2{2^c+1}$ for every $c\ge3$. In particular, for two groups,
+$5/6$-democratic 1-of-best-3 fairness is always attainable.
+\end{corollary}
+
+Theorem~\ref{thm:every} gives $h_3\ge\frac45$ without a computer. Theorem~\ref{thm:light} gives $\frac67$, the best possible share, for $c=3$ if no good is wanted by more than
+a seventh of the agents in both groups, and it shows that the share is close to $1-1/2^c$ if every good is wanted by few agents. For larger $c$ one can choose better
+numbers $D$ in Theorem~\ref{thm:every}, see Table~\ref{tab:shares}. The loss $1-h_c$ is at most $(\frac85+o(1))/2^c$ for $c\to\infty$, while \eqref{eq:known} gives
+$(2+o(1))/2^c$, and it is at least $1/2^c$.
+
+\begin{table}[ht]
+\caption{Shares that can always be satisfied in both groups (rounded). The numbers $D$ and $q$ belong to Theorem~\ref{thm:every}}\label{tab:shares}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$c$ & 3 & 4 & 5 & 6 & 8 & 10\\
+\midrule
+known, $1-2/(2^c+1)$ & 0.7778 & 0.8824 & 0.9394 & 0.9692 & 0.9922 & 0.9980\\
+Theorem~\ref{thm:every} & 0.8000 & 0.8997 & 0.9497 & 0.9748 & 0.9937 & 0.9984\\
+with $D$ and $q$ & $\frac35,\ \frac13$ & 0.605, 0.39 & 0.61, 0.41 & 0.61, 0.43 & 0.61, 0.45 & 0.61, 0.46\\
+Theorem~\ref{thm:sixth} & 0.8333 & & & & &\\
+not more than & 0.8571 & 0.9375 & 0.9688 & 0.9844 & 0.9961 & 0.9990\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What rests on a computation}
+
+Theorems~\ref{thm:light}, \ref{thm:every} and~\ref{thm:eight} have short proofs by hand (Sections~\ref{sec:turn} and~\ref{sec:short}). The proof of Theorem~\ref{thm:sixth} has
+two parts. Three lemmas are proved by hand (Sections~\ref{sec:turn} and~\ref{sec:mixed}). They reduce the theorem to a finite case distinction with $41$ steps and $108$ final
+cases (Section~\ref{sec:tree}), which a computer found. We did not write out the final cases here. Each of them is a sum of at most $30$ linear inequalities with positive integers as
+multipliers, and at most $52$ coefficients have to be compared. The file \file{certificate.json} contains all of them. Two programs without common code check
+it in exact arithmetic (Section~\ref{sec:programs}).
+
+\section{Choosing in turn}\label{sec:turn}
+
+A \emph{state} $s=(P_1,Q_1,U)$ is a partition of $V$ into three sets: the goods in $P_1$ are already in $P$, those in $Q_1$ are already in $Q$, and those in $U$ are
+\emph{undecided}. Its \emph{potentials} are
+\[
+  B(s)=\sum_{T\cap Q_1=\emptyset}b(T)\,2^{-|T\cap U|}\qquad\text{and}\qquad R(s)=\sum_{T\cap P_1=\emptyset}r(T)\,2^{-|T\cap U|} .
+\]
+They are the expected values of $b(P)$ and $r(Q)$ if every undecided good goes to one of the two groups by the toss of a fair coin. For $y\in U$ let $s+y$ and $s-y$ be the states in which $y$ has been put
+into $P$ or into $Q$, respectively. Then $B(s)$ is the mean of $B(s+y)$ and $B(s-y)$, and the same is true for $R$. The \emph{gains} of $y$ are the numbers
+\begin{gather*}
+  \gb(s,y)=B(s+y)-B(s)=B(s)-B(s-y)=\sum_{y\in T,\ T\cap Q_1=\emptyset}b(T)\,2^{-|T\cap U|},\\
+  \gr(s,y)=R(s-y)-R(s)=R(s)-R(s+y)=\sum_{y\in T,\ T\cap P_1=\emptyset}r(T)\,2^{-|T\cap U|}.
+\end{gather*}
+We call a number $t$ \emph{bad} (for given $r$ and $b$) if no division satisfies both $b(P)\le t$ and $r(Q)\le t$.
+
+\begin{lemma}\label{lem:turn}
+Let $t$ be bad, and let $s$ be a state with $B(s)\le t$ and $R(s)\le t$. Then there are undecided goods, and every undecided good $y$ with the largest gain $\gb(s,y)$ satisfies
+$B(s+y)>t$ and $R(s-y)>t$. The same is true for every undecided good with the largest gain $\gr(s,y)$.
+\end{lemma}
+
+\begin{proof}
+If all goods were decided, then $(P_1,Q_1)$ would be a division with $b(P_1)\le t$ and $r(Q_1)\le t$. So $U\ne\emptyset$. Let $y$ have the largest gain $\gb(s,y)$.
+
+First suppose that $R(s-y)\le t$. We put $y$ into $Q$. Then two players take turns with the remaining goods. The first player always puts a good with the largest present gain $\gr$ into $P$, and the second
+player always puts a good with the largest present gain $\gb$ into $Q$. We look at $B$, beginning with $s$, and combine every move into $Q$ with the next move into $P$. The move of $z$ into $Q$ lowers $B$ by its
+gain. After this move no gain $\gb$ is larger than before, because the sets $T$ that contain $z$ do not count any more, and before the move all gains were at most the one of $z$. So the next move raises $B$ by at
+most as much as the move of $z$ has lowered it. A last move into $Q$ that has no partner lowers $B$, too. Hence $b(P)\le B(s)\le t$ in the end. Now we look at $R$, beginning with $s-y$, and combine every move into $P$ with the
+next move into $Q$. In the same way we get $r(Q)\le R(s-y)\le t$. So $t$ is not bad, a contradiction. This shows $R(s-y)>t$.
+
+Let $y'$ have the largest gain $\gr(s,y')$. If we exchange the two weights and the two groups, the first part says that $B(s+y')>t$. Therefore $\gb(s,y)\ge\gb(s,y')>t-B(s)$, that is, $B(s+y)>t$. The last
+sentence of the lemma follows by the same exchange.
+\end{proof}
+
+This is the argument of Erd\H{o}s and Selfridge \cite{ES}, in the form of the protocol of \cite{SHS}, for an arbitrary state and for both groups at once.
+
+\begin{proof}[Proof of Theorem~\ref{thm:light}]
+Let $s$ be the state in which all goods are undecided. Both potentials are $1/2^c$, and the gains of $y$ are $\db(y)/2^c$ and $\dr(y)/2^c$. If $t=(1+D)/2^c$ were bad, then by Lemma~\ref{lem:turn}
+there would be a good $y$ with $1+\db(y)>1+D$ and $1+\dr(y)>1+D$. This contradicts the choice of $D$.
+\end{proof}
+
+If the two groups have the same wishes, this says that the vertices of a $c$-uniform hypergraph with $m$ edges and largest degree $\Delta$ can be divided into two classes such that at most
+$(m+\Delta)/2^c$ edges lie inside each class.
+
+\section{Two short proofs}\label{sec:short}
+
+\begin{proof}[Proof of Theorem~\ref{thm:eight}]
+We may assume that $V$ is a subset of the affine space of dimension $3$ over the field with two elements. It has eight points and $14$ planes with four points each. The complement of a plane is
+a plane, and any three different points lie in exactly one plane. For a plane $E$ we take $P=E\cap V$ and $Q=V\setminus E$. In the sum of $b(P)+r(Q)$ over all planes every number $b(T)$ and every number
+$r(T)$ occurs exactly once. So the sum is $2$, and one of the $14$ terms is at most $\frac17$.
+\end{proof}
+
+By the example of the introduction the number $\frac17$ cannot be improved.
+
+\begin{proof}[Proof of Theorem~\ref{thm:every}]
+Let $t=(1+D)/2^c$. If no good has more than the degree $D$ for both weights, we use Theorem~\ref{thm:light}. Otherwise let $z$ be a good with $\db(z)>D$ and $\dr(z)>D$. We consider two random divisions.
+In the first one $z$ goes to $Q$, and every other good goes to $P$ with probability $p$, independently. A set $T$ with $z\notin T$ lies in $P$ with probability $p^c$ and in $Q$ with probability $q^c$, and a set
+$T$ with $z\in T$ lies in $Q$ with probability $q^{c-1}$. So the expected value of $b(P)+r(Q)$ is
+\[
+  (1-\db(z))\,p^c+\dr(z)\,q^{c-1}+(1-\dr(z))\,q^c .
+\]
+In the second one $z$ goes to $P$, and every other good goes to $Q$ with probability $p$. Here the expected value is the same with $\db(z)$ and $\dr(z)$ exchanged. With $d=\frac12(\db(z)+\dr(z))>D$ the
+mean of the two expected values is
+\[
+  (1-d)\,(p^c+q^c)+d\,q^{c-1} .
+\]
+This becomes smaller if $d$ grows, because $q^{c-1}-q^c-p^c=p\,(q^{c-1}-p^{c-1})<0$. So it is less than the left side of \eqref{eq:cond}, and there is a division with $b(P)+r(Q)<t$.
+
+For $c=3$, $D=\frac35$, $q=\frac13$ the left side of \eqref{eq:cond} is $\frac25(\frac8{27}+\frac1{27})+\frac35\cdot\frac19=\frac15$, and the right side is $\frac85\cdot\frac18=\frac15$. Now let $c\ge3$, $D=\frac34$ and
+$q=\frac12(1-\frac1c)$. If we multiply the left side by $2^c$, we get
+\[
+  \tfrac14\Bigl(\bigl(1+\tfrac1c\bigr)^c+\bigl(1-\tfrac1c\bigr)^c\Bigr)+\tfrac32\bigl(1-\tfrac1c\bigr)^{c-1}<\tfrac14\bigl(e+\tfrac1e\bigr)+\tfrac32\cdot\tfrac49<\tfrac32<\tfrac74 ,
+\]
+because $(1-\frac1c)^{c-1}$ decreases in $c$ and is $\frac49$ for $c=3$.
+\end{proof}
+
+Since $\frac74(2^c+1)<2\cdot2^c$ for $c\ge3$, this gives the second part of Corollary~\ref{cor:agents}. For the statement on large $c$ let $D>\frac35$ be fixed, let $u=\frac12\ln\frac{1+D}{1-D}$ and
+$q=\frac12(1-\frac uc)$. For $c\to\infty$ the left side of \eqref{eq:cond}, multiplied by $2^c$, tends to $(1-D)e^u+(1+D)e^{-u}=2\sqrt{1-D^2}$, and this is less than $1+D$.
+
+\section{Mixed states}\label{sec:mixed}
+
+The potentials belong to fair coins. For Theorem~\ref{thm:sixth} we also need other probabilities. The first lemma allows us to round them.
+
+\begin{lemma}\label{lem:round}
+Let $L$ be a finite set, and let $F$ and $G$ be functions on $[0,1]^L$ that are linear in each variable. Suppose that $F$ does not decrease and $G$ does not increase in any variable, and that all mixed second derivatives
+of $F$ and $G$ are $\ge0$. Then for every point $x$ there is a point $x'$ with $F(x')\le F(x)$ and $G(x')\le G(x)$ that has at most one coordinate different from $0$ and $1$.
+\end{lemma}
+
+\begin{proof}
+Let two coordinates $x_i$ and $x_j$ lie strictly between $0$ and $1$, and let $F_i,F_j,F_{ij}$ and $G_i,G_j,G_{ij}$ be the derivatives at $x$. For numbers $\alpha,\beta\ge0$ we replace $x_i$ by $x_i+h\alpha$ and $x_j$ by $x_j-h\beta$. Then
+$F$ and $G$ change by
+\[
+  h(\alpha F_i-\beta F_j)-h^2\alpha\beta F_{ij}\qquad\text{and}\qquad h(\alpha G_i-\beta G_j)-h^2\alpha\beta G_{ij} .
+\]
+If $F_i$ and $F_j$ are not both $0$, let $\alpha=F_j$ and $\beta=F_i$. Then the linear part for $F$ is $0$, and we choose the sign of $h$ such that the linear part for $G$ is $\le0$. If $F_i=F_j=0$, let
+$\alpha=1$, $\beta=0$ and $h>0$. In both cases neither function grows, and we increase $|h|$ until one of the two coordinates is $0$ or $1$. We repeat this as long as two coordinates are different from $0$ and $1$.
+\end{proof}
+
+Let $s=(P_1,Q_1,L)$ be a state, and let $0<\lambda<1$. Let $B(s,\lambda)$ and $R(s,\lambda)$ be the expected values of $b(P)$ and $r(Q)$ if every undecided good goes to $P$ with probability $\lambda$, independently. So
+$B(s,\frac12)=B(s)$. For $\lambda\ne\frac12$ there is a weaker form of Lemma~\ref{lem:turn}.
+
+\begin{lemma}\label{lem:mixed}
+Let $t$ be bad, let $L\ne\emptyset$ and $\lambda\ne\frac12$, and suppose that $u=t-B(s,\lambda)\ge0$ and $v=t-R(s,\lambda)\ge0$. Then there are a state $s'$ and an undecided good $y$ of $s'$ with
+\[
+  \cond a\ \ 2\gb(s',y)\ge u\ \text{ and }\ \gr(s',y)\ge v,\qquad\text{or}\qquad\cond b\ \ \gb(s',y)\ge u\ \text{ and }\ 2\gr(s',y)\ge v .
+\]
+Here $s'$ arises from $s$ by putting some goods of $L$ into $Q$ if $\lambda<\frac12$, and into $P$ if $\lambda>\frac12$.
+\end{lemma}
+
+\begin{proof}
+If we exchange the weights and the groups, $\lambda$ becomes $1-\lambda$. So let $\lambda<\frac12$. For numbers $x_w\in[0,1]$, $w\in L$, we leave every $w\in L$ undecided with probability $x_w$ and put it into $Q$ otherwise, independently. The
+expected values of the two potentials are
+\[
+  F(x)=\sum_{T\cap Q_1=\emptyset}b(T)\prod_{w\in T\cap L}\frac{x_w}2\qquad\text{and}\qquad G(x)=\sum_{T\cap P_1=\emptyset}r(T)\prod_{w\in T\cap L}\Bigl(1-\frac{x_w}2\Bigr) .
+\]
+They satisfy the conditions of Lemma~\ref{lem:round}, and if all $x_w$ are $2\lambda$, they are $B(s,\lambda)$ and $R(s,\lambda)$. Lemma~\ref{lem:round} gives a point $x'$ with $F(x')\le t-u$ and $G(x')\le t-v$ and a good $w\in L$ such that all coordinates except
+perhaps $x'_w=:\theta$ are $0$ or $1$. Let $s_1$ be the state in which $w$ and the goods with coordinate $1$ are undecided and the other goods of $L$ are in $Q$, and let $s_0=s_1-w$. Let $\gb(w)=\gb(s_1,w)$ and $\gr(w)=\gr(s_1,w)$. Then
+$F(x')=\theta B(s_1)+(1-\theta)B(s_0)$ and $G(x')=\theta R(s_1)+(1-\theta)R(s_0)$, and since $B(s_0)=B(s_1)-\gb(w)$ and $R(s_0)=R(s_1)+\gr(w)$, we get
+\begin{align*}
+  B(s_1)&\le t-u+(1-\theta)\gb(w),& R(s_1)&\le t-v-(1-\theta)\gr(w),\\
+  B(s_0)&\le t-u-\theta\,\gb(w),& R(s_0)&\le t-v+\theta\,\gr(w).
+\end{align*}
+
+\emph{Case 1: $B(s_1)\le t$.} Then $R(s_1)\le t$, too. Let $y$ have the largest gain $\gb$ in $s_1$. By Lemma~\ref{lem:turn} we have $\gr(s_1,y)>t-R(s_1)\ge v$ and $\gb(s_1,y)>t-B(s_1)\ge u-\gb(w)\ge u-\gb(s_1,y)$. This is \cond a.
+
+\emph{Case 2: $B(s_1)>t$ and $R(s_0)>t$.} Then $\gb(w)\ge(1-\theta)\gb(w)>u$ and $\gr(w)\ge\theta\,\gr(w)>v$, so $s_1$ and $w$ satisfy \cond a.
+
+\emph{Case 3: $B(s_1)>t$ and $R(s_0)\le t$.} Again $\gb(w)>u$. If $2\gr(w)\ge v$, then $s_1$ and $w$ satisfy \cond b. Now let $2\gr(w)<v$. We have $B(s_0)\le t$. Let $y$ have the largest gain $\gr$ in $s_0$. By Lemma~\ref{lem:turn} we have
+$\gb(s_0,y)>t-B(s_0)\ge u$ and $\gr(s_0,y)>t-R(s_0)\ge v-\theta\,\gr(w)\ge\frac v2$. This is \cond b.
+\end{proof}
+
+The lemma does not say which goods of $L$ have been decided in $s'$. But let $\lambda<\frac12$, and let $T$ be a set that contains $y$. Every other good of $L$ in $T$ contributes at most the factor $\frac12$ to the term of $T$ in $\gb(s',y)$, since it is undecided or
+in $Q$, and at most the factor $1$ to the term in $\gr(s',y)$. So, for $3$-subsets,
+\begin{equation}\label{eq:caps}
+  \gb(s',y)\le\Gb(y):=\frac12\sum_{y\in T,\ T\cap Q_1=\emptyset}b(T)\,2^{-|(T\cap L)\setminus\{y\}|},\qquad
+  \gr(s',y)\le\Gr(y):=\frac12\sum_{y\in T,\ T\cap P_1=\emptyset}r(T) .
+\end{equation}
+For $\lambda>\frac12$ the factors $\frac12$ and $1$ for the other goods of $L$ are exchanged.
+
+\section{The case distinction}\label{sec:tree}
+
+In this section $r$ and $b$ are weights on the $3$-subsets of $V$. Let $t$ be bad. We show that $t\le\frac16$. This proves Theorem~\ref{thm:sixth}: if $t_0$ is the smallest value of $\max(b(P),r(Q))$ over all divisions, then every $t<t_0$ is
+bad, so $t_0\le\frac16$.
+
+\subsection{Goods with names}
+In the course of the proof some goods get the names $1,2,\dots,h$ in this order. For a set $S$ of at most three names let $b^S$ be the sum of the numbers $b(T)$ over all $T$ that contain the goods in $S$ and no other good with a name, and let $r^S$ be defined in the same
+way. The numbers $b^S$ add up to $1$, and so do the numbers $r^S$. We only use states $s$ in which goods without a name are undecided, and we write them as words: \texttt{QP-} is the state in which good $1$ is in $Q$, good $2$ is in $P$, and all others
+are undecided. From now on let $B(s,\lambda)$ and $R(s,\lambda)$ be the expected values if undecided goods with a name go to $P$ with probability $\frac12$ and goods without a name with probability $\lambda$. If all goods with a name are decided, this is
+the definition of Section~\ref{sec:mixed}. These numbers are linear functions of the numbers $b^S$ and $r^S$. For example, for the word \texttt{Q} we
+have $R=(1-\lambda)^2r^{\{1\}}+(1-\lambda)^3r^\emptyset$. If a further good gets a name, then $b^S$ is the sum of the two new numbers for $S$ and for $S\cup\{h+1\}$, so old conditions remain linear.
+
+\subsection{Three kinds of conditions}
+All conditions are inequalities for $t$ and the numbers $b^S$ and $r^S$. They are of three kinds.
+\begin{itemize}
+\item[\cond C] A \emph{case} gives one or two conditions, as described below.
+\item[\cond M] For every state $s$ and every $\lambda\in[0,1]$ we have $t<B(s,\lambda)+R(s,\lambda)$. Indeed, every division satisfies $b(P)>t$ or $r(Q)>t$, hence $b(P)+r(Q)>t$, and the right side is the mean of $b(P)+r(Q)$ for a random division.
+\item[\cond L] If $y$ was chosen in a state $s$ as an undecided good with the largest gain $\gb(s,y)$, then $\gb(s,v)\le\gb(s,y)$ for every other good $v$ that is undecided in $s$, also if $v$ gets its name later.
+\end{itemize}
+
+\subsection{How cases are distinguished}
+At every step we look at one state $s$ and one number $\lambda$, and one of the following is true.
+\begin{itemize}
+\item For $\lambda=\frac12$, by Lemma~\ref{lem:turn}: either $t<B(s)$, or $t<R(s)$, or a good $y$ with the largest gain $\gb(s,y)$ satisfies $t<B(s+y)$ and $t<R(s-y)$. This good is one of the undecided goods with a name, or it has no name yet and gets the next one.
+\item For $0<\lambda<1$, $\lambda\ne\frac12$, if all goods with a name are decided, by Lemma~\ref{lem:mixed} and \eqref{eq:caps}: either $t<B(s,\lambda)$, or $t<R(s,\lambda)$, or a good $y$ without a name gets the next name and satisfies
+\[
+  t\le B(s,\lambda)+2\Gb(y),\ \ t\le R(s,\lambda)+\Gr(y)\qquad\text{or}\qquad t\le B(s,\lambda)+\Gb(y),\ \ t\le R(s,\lambda)+2\Gr(y).
+\]
+\item For $\lambda\in\{0,1\}$, if all goods with a name are decided, we have a division, so $t<B(s,\lambda)$ or $t<R(s,\lambda)$.
+\end{itemize}
+If all goods have names, the cases with a new good do not occur, and the others are still complete.
+
+\subsection{Final cases}
+A case is final if some of the conditions collected so far, multiplied by positive integers and added, give
+\[
+  m\,t\le\sum_Sx_S\,b^S+\sum_Sy_S\,r^S\qquad\text{with}\qquad\max_Sx_S+\max_Sy_S\le\frac m6 .
+\]
+Here $m>0$ is the sum of the multipliers of the conditions with $t$, and $S$ runs over the sets of at most three names. Since the numbers $b^S$ add up to $1$ and the numbers $r^S$ too, it follows that $t\le\frac16$.
+
+\subsection{The beginning}
+The first step is the state in which all goods are undecided. Since $B=R=\frac18$, the first two cases are final. So there is a good $1$ with the largest degree for $b$ and
+\begin{equation}\label{eq:one}
+  t<\tfrac18(1+\db(1)),\qquad t<\tfrac18(1+\dr(1)).
+\end{equation}
+The second step is the word \texttt{Q} with $\lambda=\frac58$: good $1$ is in $Q$, and every other good goes to $P$ with probability $\frac58$. If $t<B$, we add twice the first inequality in \eqref{eq:one} and get
+\[
+  3t<\tfrac{125}{512}(1-\db(1))+\tfrac14(1+\db(1))\le\tfrac12 .
+\]
+If $t<R$, then $t<\frac9{64}\dr(1)+\frac{27}{512}(1-\dr(1))\le\frac9{64}<\frac16$. So both cases are final. In the other two cases a good $2$ gets its name.
+
+\subsection{A final case with five conditions}
+In the third case of the second step the good $2$ satisfies
+\begin{equation}\label{eq:two}
+  t\le B(\texttt{Q},\tfrac58)+2\Gb(2),\qquad t\le R(\texttt{Q},\tfrac58)+\Gr(2) .
+\end{equation}
+The third step is the word \texttt{QP} with $\lambda=\frac12$. One of its cases is $t<R(\texttt{QP})$. Table~\ref{tab:final} shows that this case is final: the five conditions, multiplied by the numbers in the first column, give
+$338\,t\le(32400+198272)/4096<56.32$, and this is less than $\frac{338}6$. For example, in the second inequality of \eqref{eq:two} a triple that contains the goods $1$ and $2$ and one good without a name has the coefficient
+$\frac38\cdot\frac38$ in $R$ and $\frac12\cdot\frac12$ in $\Gr(2)$, together $\frac{1600}{4096}$.
+
+\begin{table}[ht]
+\caption{A final case. The coefficients of $b^S$ and $r^S$ are given in units of $1/4096$, for $S=\emptyset,\{1\},\{2\},\{1,2\}$}\label{tab:final}
+\begin{tabular}{@{}rlrrrrrrrr@{}}
+\toprule
+& condition & $b^\emptyset$ & $b^{1}$ & $b^{2}$ & $b^{12}$ & $r^\emptyset$ & $r^{1}$ & $r^{2}$ & $r^{12}$\\
+\midrule
+81 & \cond M for \texttt{P} and $\lambda=\frac5{16}$ & 125 & 400 & 125 & 400 & 1331 & 0 & 1331 & 0\\
+8 & \cond M for \texttt{QQ} and $\lambda=\frac{13}{16}$ & 2197 & 0 & 0 & 0 & 27 & 144 & 144 & 768\\
+4 & \eqref{eq:two}, first part & 1000 & 0 & 5096 & 0 & 0 & 0 & 0 & 0\\
+120 & \eqref{eq:two}, second part & 0 & 0 & 0 & 0 & 216 & 576 & 728 & 1600\\
+125 & $t<R(\texttt{QP})$ & 0 & 0 & 0 & 0 & 512 & 1024 & 0 & 0\\
+\midrule
+338 & sum & 31701 & 32400 & 30509 & 32400 & 197947 & 198272 & 196323 & 198144\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The end of the proof}
+The whole distinction has $41$ steps and $108$ final cases. At most five goods get names, there are at most $12$ steps one after
+another, and a final case uses between $1$ and $30$ conditions, on the average eleven. All numbers $\lambda$ that occur are multiples of $\frac1{64}$. The whole distinction is in the file \file{certificate.json}. The programs of the next section check that at every step all cases are present and that every final case is correct. This proves
+Theorem~\ref{thm:sixth}. \qed
+
+\subsection{An algorithm}
+Let the groups have $n_1$ and $n_2$ agents, and let $t$ be a little larger than $\frac16$, such that no fraction with denominator $n_1$ or $n_2$ is larger than $\frac16$ and at most $t$. For given wishes we follow the case distinction with the actual numbers and always
+choose a case that is true. If there is none at some step, the proof of Lemma~\ref{lem:turn} or of Lemma~\ref{lem:mixed} shows how to find a division with $b(P)\le t$ and $r(Q)\le t$. If we reach a final case, one of its conditions is false, because $t>\frac16$. This can only be a condition of the
+kind \cond M, and then a division with $b(P)+r(Q)\le t$ is found by deciding the goods one after another without raising the expected value. By the choice of $t$ we have $b(P)\le\frac16$ and $r(Q)\le\frac16$ in both situations. The number of steps is bounded by a polynomial in $n_1$, $n_2$ and the number of goods.
+
+\section{The programs}\label{sec:programs}
+
+Two Python programs without common code and the data file accompany this paper as ancillary files. They need no further packages and run for about ten seconds.
+
+The program \file{verify.py} goes through the case distinction, computes the coefficients of all conditions from their definitions, in integers, and tests the final cases. It then leaves out every single case and, in every final case, the condition with the largest multiplier, and confirms that each of
+these changed files is rejected, as well as the claims $\frac17$ and $\frac{33}{200}$ for the same file. It also tries all divisions for the example, and it tests the planes in the proof of Theorem~\ref{thm:eight} and condition \eqref{eq:cond} for $3\le c<80$ and for Table~\ref{tab:shares}.
+
+The program \file{second\_check.py} checks the same file in a different way: every condition is a table of integers that is extended whenever a good gets a name. It confirms that the file is rejected if the number $\lambda$ or one letter of the word is changed at any step. It also tests the statements of Lemmas~\ref{lem:turn} and~\ref{lem:mixed}, with the bounds \eqref{eq:caps}, for all states of small random examples, and
+runs the choice in turn as an algorithm for Theorem~\ref{thm:light}.
+
+The program that found the case distinction uses linear programming in floating point numbers. Nothing depends on it.
+
+\section{Open questions}
+
+\emph{Three wanted goods.} Is $h_3=\frac67$? By Theorem~\ref{thm:eight} a pair of groups that shows the contrary has at least nine goods, and by Theorem~\ref{thm:light} it has a good that is wanted by more than a seventh of the agents in both groups. The number $\frac56$ is not the limit of
+our method: the search also ended for the loss $0.1635$ instead of $\frac16$, with a much larger case distinction that we have not checked in exact arithmetic. The way to $\frac17$ seems to need a new idea for ten to twenty goods that are all wanted by about the same number of agents.
+
+\emph{The same wishes.} If the two groups have the same wishes, the question is about partitions of hypergraphs. Can the vertices of every $3$-uniform hypergraph with $m$ edges, repeated edges allowed, be divided into two classes with at most $m/7$ edges inside each? Bollob\'as and Scott \cite{BS} conjectured
+$m/8$. The Fano plane is a counterexample, as Yang and Zeng \cite{YZ} note. They prove the bound $m/8$, and a little more, for all hypergraphs without repeated edges for which $m$ is large enough. With repeated edges the Fano plane shows that $m/7$ would be best possible.
+
+\emph{More wanted goods.} For $c\ge4$ no better upper bound than $1-1/2^c$ is known to us. Is $h_c=1-1/2^c$ for $c\ge4$?
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{BS}
+B. Bollob\'as and A. D. Scott, Judicious partitions of hypergraphs, \emph{J. Combin. Theory Ser. A} \textbf{78} (1997), 15-31.
+\href{https://doi.org/10.1006/jcta.1996.2744}{doi:10.1006/jcta.1996.2744}.
+
+\bibitem{ES}
+P. Erd\H{o}s and J. L. Selfridge, On a combinatorial game, \emph{J. Combin. Theory Ser. A} \textbf{14} (1973), 298-301.
+\href{https://doi.org/10.1016/0097-3165(73)90005-8}{doi:10.1016/0097-3165(73)90005-8}.
+
+\bibitem{Two}
+D. Ireland, Two groups, two wanted goods: two thirds can always be satisfied, preprint, December 2026.
+
+\bibitem{SHS}
+E. Segal-Halevi and W. Suksompong, Democratic fair allocation of indivisible goods, \emph{Artificial Intelligence} \textbf{277} (2019),
+103167. The numbers of theorems in the present paper refer to \href{https://arxiv.org/abs/1709.02564v7}{arXiv:1709.02564v7}.
+
+\bibitem{YZ}
+Z. Yang and Q. Zeng, Maximum cuts and judicious bipartitions of $3$-uniform hypergraphs, preprint, December 2026.
+\href{https://arxiv.org/abs/2612.39569}{arXiv:2612.39569}.
+
+\end{thebibliography}
+
+\end{document}
