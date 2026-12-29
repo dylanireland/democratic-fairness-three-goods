@@ -13,6 +13,8 @@ the best number is between 5/6 and 6/7 is open.
 The case in which everybody names two things is in a companion paper, "Two groups, two wanted goods: two thirds can always be
 satisfied". There the best number is 2/3.
 
+The paper is on Hexagon: [hexagon:2612.07605](https://hexagonmath.org/2612.07605).
+
 ## An example, and why not more than 6/7
 
 The flats North and South share seven things: an atlas, a bike, a chess set, a drum, an easel, a frisbee and a guitar. Each flat
