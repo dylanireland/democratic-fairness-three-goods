@@ -69,8 +69,6 @@ is rejected.
 This takes about ten seconds and shares no code with the first program. It checks the same list in a different way, rejects 290 other changed lists, and tests the
 lemmas of the paper on small examples.
 
-Both programs run on GitHub after every change.
-
 ### The file certificate.json
 
 A step looks like `{"state":"QP-","light":32,"cases":{...}}`. The letters say where the things with a name are: with the first group (P),
