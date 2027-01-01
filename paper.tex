@@ -132,9 +132,11 @@ $5/6$-democratic 1-of-best-3 fairness is always attainable.
 \end{corollary}
 
 Theorem~\ref{thm:every} gives $h_3\ge\frac45$ without a computer. Theorem~\ref{thm:light} gives $\frac67$, the best possible share, for $c=3$ if no good is wanted by more than
-a seventh of the agents in both groups, and it shows that the share is close to $1-1/2^c$ if every good is wanted by few agents. For larger $c$ one can choose better
+a seventh of the agents in both groups, and it shows that the share is close to $1-1/2^c$ if every good is wanted by few agents.
+If at most $\Delta$ agents want the same good, with $\Delta$ fixed, and the groups are large, a share $1-1/2^c-o(1)$ also follows from an earlier theorem of Bollob\'as and Scott \cite[Theorem 5]{BS2} on
+simultaneous partitions of several hypergraphs. There the error in the number of agents is at most a constant that depends on $c$ and $\Delta$. For larger $c$ one can choose better
 numbers $D$ in Theorem~\ref{thm:every}, see Table~\ref{tab:shares}. The loss $1-h_c$ is at most $(\frac85+o(1))/2^c$ for $c\to\infty$, while \eqref{eq:known} gives
-$(2+o(1))/2^c$, and it is at least $1/2^c$.
+$(2+o(1))/2^c$, and it is at least $1/2^c$. For $c\ge4$ there are later bounds of Meng, see Section~\ref{sec:open}.
 
 \begin{table}[ht]
 \caption{Shares that can always be satisfied in both groups (rounded). The numbers $D$ and $q$ belong to Theorem~\ref{thm:every}}\label{tab:shares}
@@ -395,15 +397,18 @@ runs the choice in turn as an algorithm for Theorem~\ref{thm:light}.
 
 The program that found the case distinction uses linear programming in floating point numbers. Nothing depends on it.
 
-\section{Open questions}
+\section{Open questions}\label{sec:open}
 
 \emph{Three wanted goods.} Is $h_3=\frac67$? By Theorem~\ref{thm:eight} a pair of groups that shows the contrary has at least nine goods, and by Theorem~\ref{thm:light} it has a good that is wanted by more than a seventh of the agents in both groups. The number $\frac56$ is not the limit of
 our method: the search also ended for the loss $0.1635$ instead of $\frac16$, with a much larger case distinction that we have not checked in exact arithmetic. The way to $\frac17$ seems to need a new idea for ten to twenty goods that are all wanted by about the same number of agents.
+A later preprint of Meng \cite{Meng13} gives $\frac67$ if at most $13$ different triples are wanted in the two groups together.
 
 \emph{The same wishes.} If the two groups have the same wishes, the question is about partitions of hypergraphs. Can the vertices of every $3$-uniform hypergraph with $m$ edges, repeated edges allowed, be divided into two classes with at most $m/7$ edges inside each? Bollob\'as and Scott \cite{BS} conjectured
 $m/8$. The Fano plane is a counterexample, as Yang and Zeng \cite{YZ} note. They prove the bound $m/8$, and a little more, for all hypergraphs without repeated edges for which $m$ is large enough. With repeated edges the Fano plane shows that $m/7$ would be best possible.
 
 \emph{More wanted goods.} For $c\ge4$ no better upper bound than $1-1/2^c$ is known to us. Is $h_c=1-1/2^c$ for $c\ge4$?
+A later preprint of Meng \cite{Meng} gives the lower bound $h_c\ge1-\frac32\cdot\frac1{2^c}$ for every $c\ge4$, which is better than ours, and $h_c\ge1-(1+O(\frac1c))\frac1{2^c}$ for large $c$. We have not checked the
+proofs in these two preprints.
 
 \subsection*{Acknowledgments}
 The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
@@ -415,12 +420,24 @@ The proofs, the programs and the text were made with generative AI tools under t
 B. Bollob\'as and A. D. Scott, Judicious partitions of hypergraphs, \emph{J. Combin. Theory Ser. A} \textbf{78} (1997), 15-31.
 \href{https://doi.org/10.1006/jcta.1996.2744}{doi:10.1006/jcta.1996.2744}.
 
+\bibitem{BS2}
+B. Bollob\'as and A. D. Scott, Judicious partitions of bounded-degree graphs, \emph{J. Graph Theory} \textbf{46} (2004), 131-143.
+\href{https://doi.org/10.1002/jgt.10174}{doi:10.1002/jgt.10174}.
+
 \bibitem{ES}
 P. Erd\H{o}s and J. L. Selfridge, On a combinatorial game, \emph{J. Combin. Theory Ser. A} \textbf{14} (1973), 298-301.
 \href{https://doi.org/10.1016/0097-3165(73)90005-8}{doi:10.1016/0097-3165(73)90005-8}.
 
 \bibitem{Two}
 D. Ireland, Two groups, two wanted goods: two thirds can always be satisfied, preprint, December 2026.
+
+\bibitem{Meng13}
+Z. Meng, Six sevenths for two groups with at most thirteen distinct triples, preprint, 26 December 2026,
+\href{https://hexagonmath.org/2612.08543}{hexagon:2612.08543}.
+
+\bibitem{Meng}
+Z. Meng, Judicious bipartitions with two weights and democratic fair division, preprint, 27 December 2026, version 2 of 29 December 2026,
+\href{https://hexagonmath.org/2612.08991v2}{hexagon:2612.08991v2}.
 
 \bibitem{SHS}
 E. Segal-Halevi and W. Suksompong, Democratic fair allocation of indivisible goods, \emph{Artificial Intelligence} \textbf{277} (2019),

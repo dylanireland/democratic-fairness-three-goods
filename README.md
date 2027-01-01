@@ -84,12 +84,20 @@ enough, and `[2,"largest",1,4]` is twice the condition that thing 4 did not matt
 
 ## What is still open
 
-- Is 6/7 the best number for three wanted things?
-- Is 1 - 1/2^c the best number if everybody names c things and c is at least 4? No larger number is possible [1].
+- Is 6/7 the best number for three wanted things? A later preprint of Z. Meng gives 6/7 if at most 13 different triples are wanted
+  ([hexagon:2612.08543](https://hexagonmath.org/2612.08543)).
+- Is 1 - 1/2^c the best number if everybody names c things and c is at least 4? No larger number is possible [1]. A later
+  preprint of Z. Meng gives 1 - 1.5/2^c for every c from 4 on, which is better than the share here, and comes closer to 1 - 1/2^c
+  for large c ([hexagon:2612.08991](https://hexagonmath.org/2612.08991)).
+
+We have not checked the proofs in these two preprints.
 
 ## Earlier work
 
 - Segal-Halevi and Suksompong [1] introduced the question and proved the share 1 - 2/(2^c + 1) and the upper bound 1 - 1/2^c.
+- If only a bounded number of people want the same thing and the groups are large, a share close to 1 - 1/2^c also follows from
+  Theorem 5 of B. Bollobas and A. D. Scott, [Judicious partitions of bounded-degree graphs](https://doi.org/10.1002/jgt.10174),
+  *Journal of Graph Theory* 46 (2004), 131-143.
 - How the work was made is stated in the Acknowledgments of the paper.
 
 1. E. Segal-Halevi and W. Suksompong, [Democratic fair allocation of indivisible goods](https://arxiv.org/abs/1709.02564),
